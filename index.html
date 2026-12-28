@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yuya2718</title>
+  <meta name="description" content="Web apps, benchmarks, and experiments by yuya2718." />
+  <meta property="og:title" content="yuya2718" />
+  <meta property="og:description" content="Web apps, benchmarks, and experiments by yuya2718." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yuya2718.github.io/" />
+  <meta property="og:image" content="https://yuya2718.github.io/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#0c0f14; --surface:#141923; --border:#232b3b; --text:#eef2f8; --muted:#93a1b8; --accent:#60a5fa; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family: system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:radial-gradient(circle at 20% 0%,#172235 0%,var(--bg) 55%); color:var(--text); line-height:1.6; }
+    .wrap { max-width:760px; margin:0 auto; padding:44px 20px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:32px; }
+    h1 { margin:0; font-size:1.85rem; letter-spacing:-0.02em; }
+    .lang-btn { background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:0.85rem; cursor:pointer; }
+    .lang-btn:hover { border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:32px; }
+    .card { display:flex; flex-direction:column; gap:6px; padding:18px 20px; background:var(--surface); border:1px solid var(--border); border-radius:14px; text-decoration:none; color:inherit; transition:border-color .15s,transform .15s; }
+    .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .tag { font-size:0.72rem; color:var(--accent); letter-spacing:0.04em; text-transform:uppercase; }
+    .card h2 { margin:0; font-size:1.1rem; }
+    .card p { margin:0; font-size:0.88rem; color:var(--muted); }
+    .section-title { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:0 0 10px; }
+    .list-link { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:10px; text-decoration:none; color:inherit; font-size:0.92rem; }
+    .list-link:hover { border-color:var(--accent); }
+    .list-link span { color:var(--muted); font-size:0.84rem; }
+    footer { margin-top:40px; display:flex; gap:18px; font-size:0.85rem; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--text); }
+    [data-lang="en"] .ja { display:none; }
+    [data-lang="ja"] .en { display:none; }
+  </style>
+</head>
+<body data-lang="ja">
+  <div class="wrap">
+    <header>
+      <h1>yuya2718</h1>
+      <button class="lang-btn" id="lang-toggle" type="button">EN / 日本語</button>
+    </header>
+    <div class="grid">
+      <a class="card" href="https://yuya2718.github.io/llm-elo-index/">
+        <span class="tag">Benchmark</span>
+        <h2>LLM Elo Index</h2>
+        <p class="ja">LLMベンチマークのEloレート時系列推移</p>
+        <p class="en">Historical Elo rating timeline of LLMs</p>
+      </a>
+      <a class="card" href="https://trump.usnhfzne.workers.dev/">
+        <span class="tag">Game</span>
+        <h2 class="ja">強化大富豪</h2>
+        <h2 class="en">Upgrade Daifugo</h2>
+        <p class="ja">手札を強化して戦うオンライン大富豪</p>
+        <p class="en">Online card-upgrading Daifugo</p>
+      </a>
+      <a class="card" href="https://yuya2718.github.io/salmon/">
+        <span class="tag">WebGL</span>
+        <h2>Salmon Sashimi</h2>
+        <p class="ja">WebGLのサーモン刺身シミュレーション</p>
+        <p class="en">Interactive WebGL salmon sashimi</p>
+      </a>
+    </div>
+    <div class="section-title">Research</div>
+    <a class="list-link" href="https://lefttosolve.com/a/yuya2718">
+      <strong>Left to Solve</strong>
+      <span class="ja">数学ベンチマーク結果 →</span>
+      <span class="en">Math benchmark profile →</span>
+    </a>
+    <footer>
+      <a href="https://github.com/yuya2718">GitHub</a>
+    </footer>
+  </div>
+  <script>
+    const btn = document.getElementById('lang-toggle');
+    btn.addEventListener('click', () => {
+      const next = document.body.dataset.lang === 'ja' ? 'en' : 'ja';
+      document.body.dataset.lang = next;
+      document.documentElement.lang = next;
+    });
+  </script>
+</body>
+</html>
